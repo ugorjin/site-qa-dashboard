@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 15:38 UTC",
+  "updated_at": "2026-12-16 15:59 UTC",
   "repo": "ugorjin/site-qa-dashboard",
   "sites": [
     {
@@ -24,6 +24,12 @@
       "name": "Lobi",
       "form_asset": "apizybqCy7ecn4z3rUCRPN",
       "approved": 83,
+      "held": 0
+    },
+    {
+      "name": "Ashangwa",
+      "form_asset": "aMSeKdNaQT93HeGBRKKktp",
+      "approved": 660,
       "held": 0
     }
   ],
