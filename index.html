@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volta Site QA — Field Corrections Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f4f6f4; --surface: #ffffff; --surface-2: #f8faf8; --ink: #17221d; --muted: #586860;
+  --line: #dce3de; --accent: #1b6b53; --accent-soft: #e2f1ec;
+  --red: #b82b23; --red-soft: #fdecea; --amber: #9b5b00; --amber-soft: #fef3dc;
+  --blue: #1b5ea8; --blue-soft: #e7f0fa; --purple: #6b3fa0; --purple-soft: #f2ebfa;
+  --display: "Archivo", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101714; --surface: #18211d; --surface-2: #1f2a25; --ink: #e7efe9; --muted: #97a89f;
+    --line: #2a3731; --accent: #5ec2a0; --accent-soft: #1a382e;
+    --red: #f28b82; --red-soft: #3a1d1b; --amber: #f3b559; --amber-soft: #362912;
+    --blue: #7cb3f5; --blue-soft: #1a2d45; --purple: #c49df2; --purple-soft: #2e1f42;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--body); padding-bottom: 92px }
+.wrap { max-width: 960px; margin: 0 auto; padding: 16px 14px 24px }
+header.top { display: grid; gap: 10px; margin-bottom: 14px }
+.eyebrow { font: 700 11px/1 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent) }
+h1 { font: 800 clamp(22px, 5vw, 30px)/1.15 var(--display); margin: 2px 0 0 }
+.sub { color: var(--muted); font-size: 13px; margin: 0 }
+
+/* Site tabs */
+.sites { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none }
+.sites::-webkit-scrollbar { display: none }
+.site-btn {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 7px; padding: 9px 14px;
+  border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface);
+  color: var(--ink); font: 600 14px var(--body); cursor: pointer; min-height: 44px;
+}
+.site-btn .badge { font: 600 12px var(--mono); padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted) }
+.site-btn.active { background: var(--accent); border-color: var(--accent); color: #fff }
+.site-btn.active .badge { background: rgba(255,255,255,.22); color: #fff }
+
+/* Stats strip */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 12px }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px }
+.stat b { display: block; font: 700 20px/1.1 var(--display); font-variant-numeric: tabular-nums }
+.stat span { font-size: 12px; color: var(--muted) }
+@media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr) } }
+
+/* Sticky filter bar */
+.controls {
+  position: sticky; top: 0; z-index: 10; background: var(--bg);
+  padding: 8px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 14px; display: grid; gap: 8px;
+}
+.search-row { display: flex; gap: 8px }
+.search-row input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 15px var(--body);
+}
+.search-row select {
+  min-height: 44px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px var(--body);
+}
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none }
+.chips::-webkit-scrollbar { display: none }
+.chip {
+  flex: 0 0 auto; min-height: 36px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13px var(--body); cursor: pointer;
+}
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--surface) }
+.chip .n { opacity: .7; margin-left: 4px; font-family: var(--mono); font-size: 12px }
+
+/* Cards */
+.list { display: grid; gap: 12px }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line);
+  border-radius: 12px; padding: 14px; display: grid; gap: 10px;
+}
+.card.cat-duplicate_meter { border-left-color: var(--red) }
+.card.cat-dcu_mismatch { border-left-color: var(--purple) }
+.card.cat-gps_far { border-left-color: var(--blue) }
+.card.cat-name_fix { border-left-color: var(--amber) }
+.card.cat-incomplete { border-left-color: var(--red) }
+.card.is-done { border-left-color: var(--accent); background: var(--surface) }
+
+.card-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between }
+.meter-no { font: 700 16px var(--mono); letter-spacing: .01em }
+.tags { display: flex; flex-wrap: wrap; gap: 5px }
+.tag { font: 600 11px/1.2 var(--body); padding: 4px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em }
+.tag.dup { background: var(--red-soft); color: var(--red) }
+.tag.dcu { background: var(--purple-soft); color: var(--purple) }
+.tag.gps { background: var(--blue-soft); color: var(--blue) }
+.tag.name { background: var(--amber-soft); color: var(--amber) }
+.tag.inc { background: var(--red-soft); color: var(--red) }
+.tag.held { background: var(--red-soft); color: var(--red) }
+.tag.done { background: var(--accent-soft); color: var(--accent) }
+.tag.site { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line) }
+
+.summary { font-size: 14px; color: var(--ink); font-weight: 500; margin: 0 }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted) }
+.meta b { color: var(--ink); font-weight: 600 }
+.mono { font-family: var(--mono); font-size: 12.5px }
+
+/* Duplicate pair comparison */
+.recs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+@media (max-width: 600px) { .recs { grid-template-columns: 1fr } }
+.rec {
+  background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; display: grid; gap: 3px; font-size: 13px;
+}
+.rec.picked { border-color: var(--accent); background: var(--accent-soft) }
+.rec-title { font: 700 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between }
+.rec-name { font: 600 15px var(--body); color: var(--ink) }
+
+/* Action buttons */
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px }
+.act {
+  flex: 1 1 auto; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 13.5px var(--body); cursor: pointer; text-align: center; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.act.selected { background: var(--accent); border-color: var(--accent); color: #fff }
+.act.warn.selected { background: var(--amber); border-color: var(--amber); color: #fff }
+.act.link { flex: 0 1 auto; background: var(--blue-soft); border-color: transparent; color: var(--blue) }
+.act.gps-btn { flex: 0 1 auto; background: var(--accent-soft); border-color: transparent; color: var(--accent) }
+
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+@media (max-width: 560px) { .inputs { grid-template-columns: 1fr } }
+.field { display: grid; gap: 3px }
+.field.full { grid-column: 1 / -1 }
+.field label { font-size: 12px; color: var(--muted); font-weight: 500 }
+.field input {
+  width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 14px var(--body);
+}
+.gps-captured { font: 500 12.5px var(--mono); color: var(--accent) }
+.empty { text-align: center; padding: 36px 16px; color: var(--muted); background: var(--surface); border-radius: 12px; border: 1px dashed var(--line) }
+
+/* Sticky bottom submit bar */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+}
+.bar-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.bar-info { font-size: 13.5px }
+.bar-info b { font: 700 15px var(--display); color: var(--accent) }
+.bar-btn {
+  min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 0;
+  background: var(--accent); color: #fff; font: 700 14px var(--body); cursor: pointer;
+}
+.bar-btn:disabled { opacity: .45; cursor: not-allowed }
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.5);
+  display: none; align-items: flex-end; justify-content: center; padding: 12px;
+}
+.modal-bg.open { display: flex }
+@media (min-width: 640px) { .modal-bg { align-items: center } }
+.modal {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border-radius: 16px; padding: 18px; display: grid; gap: 12px;
+}
+.modal h2 { font: 700 19px var(--display); margin: 0 }
+.modal textarea {
+  width: 100%; min-height: 150px; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  font: 12px/1.4 var(--mono); resize: vertical;
+}
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+@media (max-width: 480px) { .modal-actions { grid-template-columns: 1fr } }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent) }
+.btn-wa { background: #1d9f52; color: #fff; border-color: #1d9f52 }
+.btn-danger { background: var(--red-soft); color: var(--red); border-color: transparent }
+.toast {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
+  background: var(--ink); color: var(--surface); padding: 9px 16px; border-radius: 999px;
+  font: 600 13px var(--body); display: none;
+}
+.toast.show { display: block }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Volta Smart · Field QA</div>
+      <h1>Site Installation Issues &amp; Corrections</h1>
+      <p class="sub" id="updatedAt">Loading site issues…</p>
+    </div>
+    <div class="sites" id="siteTabs"></div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="search" id="search" placeholder="Search meter #, name, pole, DCU, installer…">
+      <select id="statusFilter" aria-label="Status filter">
+        <option value="all">All</option>
+        <option value="open">Open only</option>
+        <option value="done">Updated only</option>
+      </select>
+    </div>
+    <div class="chips" id="catChips"></div>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="bar-info"><b id="doneCount">0</b> updated on this phone <span id="syncHint" style="color:var(--muted)">(auto-saved)</span></div>
+    <button class="bar-btn" id="openSubmit" disabled>Submit / Share Updates</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Submit Field Corrections</h2>
+      <button class="act" style="flex:0;min-height:36px;padding:4px 12px" id="closeModal">Close</button>
+    </div>
+    <div class="field">
+      <label for="reviewer">Your Name (recorded with updates)</label>
+      <input id="reviewer" placeholder="e.g. Joshua / Daniel / Site Lead">
+    </div>
+    <div class="field">
+      <label>Summary of updates (<span id="modalCount">0</span> items)</label>
+      <textarea id="previewText" readonly></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="act btn-primary" id="btnGitHub">Open GitHub Issue</button>
+      <button class="act btn-wa" id="btnWhatsApp">Send via WhatsApp</button>
+      <button class="act" id="btnCopy">Copy Summary</button>
+      <button class="act" id="btnDownload">Download JSON</button>
+    </div>
+    <button class="act btn-danger" id="btnClear" style="min-height:38px;font-size:12.5px">Clear all saved edits on this phone</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "volta_site_qa_updates_v1";
+const REVIEWER_KEY = "volta_site_qa_reviewer_v1";
+const CAT_LABELS = {
+  all: "All",
+  duplicate_meter: "Duplicate Meter",
+  dcu_mismatch: "DCU Mismatch",
+  gps_far: "GPS > 100m",
+  name_fix: "Name Fix",
+  incomplete: "Incomplete",
+};
+
+let DATA = { sites: [], issues: [], repo: "ugorjin/site-qa-dashboard" };
+let state = { site: "Adabu", cat: "all", status: "all", q: "" };
+let updates = {};
+try { updates = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+function saveUpdates() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updates));
+  updateBar();
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+function isUpdated(id) {
+  const u = updates[id];
+  if (!u) return false;
+  return Boolean(u.decision || u.corrected_name || u.corrected_phone || u.corrected_pole || u.new_gps || u.note);
+}
+function setField(id, key, val) {
+  if (!updates[id]) updates[id] = {};
+  if (val === "" || val === null || val === undefined) delete updates[id][key];
+  else updates[id][key] = val;
+  updates[id].updated_at = new Date().toISOString();
+  if (!isUpdated(id)) delete updates[id];
+  saveUpdates();
+}
+
+function filteredIssues(ignoreCat = false) {
+  const q = state.q.trim().toLowerCase();
+  return DATA.issues.filter(it => {
+    if (state.site !== "All" && it.site !== state.site) return false;
+    if (!ignoreCat && state.cat !== "all" && it.category !== state.cat) return false;
+    const done = isUpdated(it.id);
+    if (state.status === "open" && done) return false;
+    if (state.status === "done" && !done) return false;
+    if (q) {
+      const hay = JSON.stringify(it).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderSiteTabs() {
+  const counts = {};
+  DATA.issues.forEach(i => counts[i.site] = (counts[i.site] || 0) + 1);
+  const names = [...DATA.sites.map(s => s.name), "All"];
+  document.getElementById("siteTabs").innerHTML = names.map(name => {
+    const n = name === "All" ? DATA.issues.length : (counts[name] || 0);
+    return `<button class="site-btn ${state.site===name?'active':''}" data-site="${esc(name)}">${esc(name)} <span class="badge">${n}</span></button>`;
+  }).join("");
+  document.querySelectorAll(".site-btn").forEach(b => b.onclick = () => { state.site = b.dataset.site; state.cat = "all"; render(); });
+}
+
+function renderStats() {
+  const siteItems = DATA.issues.filter(i => state.site === "All" || i.site === state.site);
+  const held = siteItems.filter(i => i.kobo_status === "held").length;
+  const follow = siteItems.length - held;
+  const done = siteItems.filter(i => isUpdated(i.id)).length;
+  const siteInfo = DATA.sites.find(s => s.name === state.site);
+  const approved = siteInfo ? siteInfo.approved : DATA.sites.reduce((a,s) => a + (s.approved||0), 0);
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><b>${approved.toLocaleString()}</b><span>Approved in Kobo</span></div>
+    <div class="stat"><b style="color:var(--red)">${held}</b><span>Held Issues</span></div>
+    <div class="stat"><b style="color:var(--blue)">${follow}</b><span>Follow-up Checks</span></div>
+    <div class="stat"><b style="color:var(--accent)">${done} / ${siteItems.length}</b><span>Updated Here</span></div>
+  `;
+}
+
+function renderChips() {
+  const base = filteredIssues(true);
+  const counts = { all: base.length };
+  base.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
+  const order = ["all", "duplicate_meter", "dcu_mismatch", "gps_far", "name_fix", "incomplete"];
+  document.getElementById("catChips").innerHTML = order
+    .filter(k => k === "all" || (counts[k] || 0) > 0)
+    .map(k => `<button class="chip ${state.cat===k?'active':''}" data-cat="${k}">${CAT_LABELS[k]}<span class="n">${counts[k]||0}</span></button>`)
+    .join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.cat = b.dataset.cat; renderList(); renderChips(); });
+}
+
+function renderCard(it) {
+  const u = updates[it.id] || {};
+  const done = isUpdated(it.id);
+  const catClass = { duplicate_meter:"dup", dcu_mismatch:"dcu", gps_far:"gps", name_fix:"name", incomplete:"inc" }[it.category] || "dup";
+
+  let body = "";
+  if (it.category === "duplicate_meter") {
+    const recs = it.records || [];
+    body = `
+      <div class="recs">
+        ${recs.map((r, idx) => `
+          <div class="rec ${u.decision === 'keep_'+(idx+1) ? 'picked' : ''}">
+            <div class="rec-title"><span>RECORD #${idx+1}</span><span>Kobo ${esc(r.kobo_id)}</span></div>
+            <div class="rec-name">${esc(r.cust_name || "(blank)")}</div>
+            <div>Phone: <b>${esc(r.cust_phone || "none")}</b></div>
+            <div>DCU <b>${esc(r.dcu||"—")}</b> · Pole <b>${esc(r.pole_id||"(blank)")}</b></div>
+            <div>By ${esc(r.worker_name)} · ${esc(r.submission_time)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="btn-row">
+        <button class="act ${u.decision==='keep_1'?'selected':''}" data-id="${it.id}" data-act="keep_1">Keep #1 (Delete #2)</button>
+        <button class="act ${u.decision==='keep_2'?'selected':''}" data-id="${it.id}" data-act="keep_2">Keep #2 (Delete #1)</button>
+        <button class="act warn ${u.decision==='both_wrong'?'selected':''}" data-id="${it.id}" data-act="both_wrong">Both Wrong</button>
+      </div>
+      <div class="inputs">
+        <div class="field"><label>Corrected Name (optional)</label><input data-id="${it.id}" data-k="corrected_name" value="${esc(u.corrected_name||'')}" placeholder="If name needs editing"></div>
+        <div class="field"><label>Notes / Photo check</label><input data-id="${it.id}" data-k="note" value="${esc(u.note||'')}" placeholder="e.g. Checked meter photo, #1 matches"></div>
+      </div>
+    `;
+  } else if (it.category === "dcu_mismatch") {
+    body = `
+      <div class="meta">
+        <span>Customer: <b>${esc(it.cust_name)}</b></span>
+        <span>Phone: <b>${esc(it.cust_phone||"none")}</b></span>
+        <span>Pole: <b>${esc(it.pole_id||"(blank)")}</b></span>
+        <span>Kobo: <b class="mono">${esc(it.kobo_id)}</b></span>
+      </div>
+      <div class="btn-row">
+        <button class="act ${u.decision==='use_installed_dcu'?'selected':''}" data-id="${it.id}" data-act="use_installed_dcu">Installed DCU ${esc(it.dcu)} is right</button>
+        <button class="act ${u.decision==='use_packing_dcu'?'selected':''}" data-id="${it.id}" data-act="use_packing_dcu">Packing-list DCU ${esc(it.packing_list_dcu)} is right</button>
+        <button class="act warn ${u.decision==='needs_check'?'selected':''}" data-id="${it.id}" data-act="needs_check">Needs Check</button>
+      </div>
+      <div class="inputs">
+        <div class="field"><label>Corrected Pole (if blank/wrong)</label><input data-id="${it.id}" data-k="corrected_pole" value="${esc(u.corrected_pole||'')}" placeholder="${esc(it.pole_id||'e.g. PPL/ADB/...')}"></div>
+        <div class="field"><label>Notes</label><input data-id="${it.id}" data-k="note" value="${esc(u.note||'')}" placeholder="Reason / confirmed DCU"></div>
+      </div>
+    `;
+  } else if (it.category === "gps_far") {
+    const mapUrl = (it.lat && it.lon) ? `https://www.google.com/maps?q=${it.lat},${it.lon}` : "";
+    body = `
+      <div class="meta">
+        <span>Customer: <b>${esc(it.cust_name)}</b></span>
+        <span>DCU: <b>${esc(it.dcu||"—")}</b></span>
+        <span>Pole: <b>${esc(it.pole_id||"(blank)")}</b></span>
+        <span>Installer: <b>${esc(it.worker_name)}</b></span>
+        <span>Kobo: <b class="mono">${esc(it.kobo_id)}</b></span>
+      </div>
+      <div class="btn-row">
+        ${mapUrl ? `<a class="act link" href="${mapUrl}" target="_blank" rel="noopener">Open in Maps</a>` : ""}
+        <button class="act gps-btn" data-gps="${it.id}">Capture My Current GPS</button>
+        <button class="act ${u.decision==='pole_ok'?'selected':''}" data-id="${it.id}" data-act="pole_ok">Pole &amp; House OK</button>
+        <button class="act warn ${u.decision==='wrong_pole'?'selected':''}" data-id="${it.id}" data-act="wrong_pole">Wrong Pole</button>
+      </div>
+      ${u.new_gps ? `<div class="gps-captured">Captured GPS: ${esc(u.new_gps)}</div>` : ""}
+      <div class="inputs">
+        <div class="field"><label>Corrected Pole (if wrong/blank)</label><input data-id="${it.id}" data-k="corrected_pole" value="${esc(u.corrected_pole||'')}" placeholder="${esc(it.pole_id||'Enter pole ID')}"></div>
+        <div class="field"><label>Notes</label><input data-id="${it.id}" data-k="note" value="${esc(u.note||'')}" placeholder="e.g. Retook GPS at front door"></div>
+      </div>
+    `;
+  } else {
+    body = `
+      <div class="meta">
+        <span>Current Name: <b>${esc(it.cust_name||"(blank)")}</b></span>
+        <span>Phone: <b>${esc(it.cust_phone||"none")}</b></span>
+        <span>DCU: <b>${esc(it.dcu||"—")}</b> · Pole: <b>${esc(it.pole_id||"(blank)")}</b></span>
+        <span>Installer: <b>${esc(it.worker_name)}</b></span>
+        <span>Kobo: <b class="mono">${esc(it.kobo_id)}</b></span>
+      </div>
+      <div class="btn-row">
+        <button class="act ${u.decision==='corrected'?'selected':''}" data-id="${it.id}" data-act="corrected">Mark Corrected</button>
+        <button class="act warn ${u.decision==='delete_record'?'selected':''}" data-id="${it.id}" data-act="delete_record">Delete Record</button>
+      </div>
+      <div class="inputs">
+        <div class="field"><label>Corrected Customer Name</label><input data-id="${it.id}" data-k="corrected_name" value="${esc(u.corrected_name||'')}" placeholder="Full customer name"></div>
+        <div class="field"><label>Corrected Phone (optional)</label><input data-id="${it.id}" data-k="corrected_phone" value="${esc(u.corrected_phone||'')}" placeholder="080..."></div>
+        <div class="field full"><label>Notes</label><input data-id="${it.id}" data-k="note" value="${esc(u.note||'')}" placeholder="Field verification note"></div>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="card cat-${it.category} ${done?'is-done':''}">
+      <div class="card-head">
+        <div class="meter-no">${esc(it.meter_no)}</div>
+        <div class="tags">
+          ${state.site === "All" ? `<span class="tag site">${esc(it.site)}</span>` : ""}
+          <span class="tag ${catClass}">${CAT_LABELS[it.category]}</span>
+          ${it.kobo_status === "held" ? `<span class="tag held">Held</span>` : ""}
+          ${done ? `<span class="tag done">Updated</span>` : ""}
+        </div>
+      </div>
+      <p class="summary">${esc(it.summary)}</p>
+      ${body}
+    </article>
+  `;
+}
+
+function renderList() {
+  const items = filteredIssues();
+  const el = document.getElementById("list");
+  if (!items.length) {
+    el.innerHTML = `<div class="empty">No issues match this filter.</div>`;
+    return;
+  }
+  el.innerHTML = items.map(renderCard).join("");
+
+  // Decision toggle buttons
+  el.querySelectorAll("button[data-act]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id, act = btn.dataset.act;
+      const cur = (updates[id] || {}).decision;
+      setField(id, "decision", cur === act ? "" : act);
+      renderList(); renderStats();
+    };
+  });
+  // Text inputs
+  el.querySelectorAll("input[data-k]").forEach(inp => {
+    inp.oninput = () => {
+      setField(inp.dataset.id, inp.dataset.k, inp.value.trim());
+      renderStats();
+    };
+  });
+  // Geolocation capture
+  el.querySelectorAll("button[data-gps]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.gps;
+      if (!navigator.geolocation) { toast("GPS not available in this browser"); return; }
+      btn.textContent = "Getting GPS…";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const val = `${pos.coords.latitude.toFixed(6)} ${pos.coords.longitude.toFixed(6)} (±${Math.round(pos.coords.accuracy)}m)`;
+          setField(id, "new_gps", val);
+          if (!(updates[id]||{}).decision) setField(id, "decision", "gps_retaken");
+          toast("GPS captured!");
+          renderList(); renderStats();
+        },
+        err => { toast("GPS error: " + err.message); btn.textContent = "Capture My Current GPS"; },
+        { enableHighAccuracy: true, timeout: 15000 }
+      );
+    };
+  });
+}
+
+function updateBar() {
+  const n = Object.keys(updates).filter(isUpdated).length;
+  document.getElementById("doneCount").textContent = n;
+  document.getElementById("openSubmit").disabled = n === 0;
+}
+
+function buildReport() {
+  const reviewer = (document.getElementById("reviewer").value || "Field Team").trim();
+  const rows = [];
+  for (const it of DATA.issues) {
+    if (!isUpdated(it.id)) continue;
+    rows.push({
+      id: it.id, site: it.site, category: it.category, meter_no: it.meter_no,
+      kobo_id: it.kobo_id || (it.records ? it.records.map(r => r.kobo_id) : ""),
+      ...updates[it.id]
+    });
+  }
+  const lines = [`Site QA Updates (${rows.length} items) — Reviewer: ${reviewer}`, `Date: ${new Date().toISOString().slice(0,16).replace("T"," ")} UTC`, ""];
+  for (const r of rows) {
+    const parts = [`[${r.site}] ${r.meter_no} (${r.category})`];
+    if (r.decision) parts.push(`action=${r.decision}`);
+    if (r.corrected_name) parts.push(`name="${r.corrected_name}"`);
+    if (r.corrected_phone) parts.push(`phone=${r.corrected_phone}`);
+    if (r.corrected_pole) parts.push(`pole=${r.corrected_pole}`);
+    if (r.new_gps) parts.push(`gps="${r.new_gps}"`);
+    if (r.note) parts.push(`note="${r.note}"`);
+    lines.push("- " + parts.join(" | "));
+  }
+  return { reviewer, rows, text: lines.join("\n"), json: JSON.stringify({ reviewer, submitted_at: new Date().toISOString(), updates: rows }, null, 2) };
+}
+
+function render() {
+  renderSiteTabs();
+  renderStats();
+  renderChips();
+  renderList();
+  updateBar();
+}
+
+document.getElementById("search").oninput = e => { state.q = e.target.value; renderList(); };
+document.getElementById("statusFilter").onchange = e => { state.status = e.target.value; renderList(); };
+document.getElementById("reviewer").value = localStorage.getItem(REVIEWER_KEY) || "";
+document.getElementById("reviewer").oninput = e => {
+  localStorage.setItem(REVIEWER_KEY, e.target.value);
+  document.getElementById("previewText").value = buildReport().text;
+};
+
+document.getElementById("openSubmit").onclick = () => {
+  const rep = buildReport();
+  document.getElementById("modalCount").textContent = rep.rows.length;
+  document.getElementById("previewText").value = rep.text;
+  document.getElementById("modalBg").classList.add("open");
+};
+document.getElementById("closeModal").onclick = () => document.getElementById("modalBg").classList.remove("open");
+document.getElementById("modalBg").onclick = e => { if (e.target.id === "modalBg") document.getElementById("modalBg").classList.remove("open"); };
+
+document.getElementById("btnCopy").onclick = async () => {
+  await navigator.clipboard.writeText(buildReport().text);
+  toast("Copied summary!");
+};
+document.getElementById("btnWhatsApp").onclick = () => {
+  const rep = buildReport();
+  window.open("https://wa.me/?text=" + encodeURIComponent(rep.text), "_blank", "noopener");
+};
+document.getElementById("btnGitHub").onclick = () => {
+  const rep = buildReport();
+  const sites = [...new Set(rep.rows.map(r => r.site))].join(", ");
+  const title = `Field QA Corrections: ${sites} (${rep.rows.length} items) — ${rep.reviewer}`;
+  const body = `${rep.text}\n\n<details><summary>Machine-readable JSON</summary>\n\n\`\`\`json\n${rep.json}\n\`\`\`\n</details>`;
+  const url = `https://github.com/${DATA.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  window.open(url, "_blank", "noopener");
+};
+document.getElementById("btnDownload").onclick = () => {
+  const rep = buildReport();
+  const blob = new Blob([rep.json], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `site-qa-updates-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+};
+document.getElementById("btnClear").onclick = () => {
+  if (!confirm("Clear all saved edits on this phone?")) return;
+  updates = {};
+  saveUpdates();
+  document.getElementById("modalBg").classList.remove("open");
+  render();
+  toast("Cleared saved edits");
+};
+
+fetch("data/issues.json?v=" + Date.now())
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("updatedAt").textContent = `Updated ${d.updated_at} · ${d.issues.length} open issues across ${d.sites.length} sites`;
+    render();
+  })
+  .catch(err => {
+    document.getElementById("list").innerHTML = `<div class="empty">Failed to load data/issues.json: ${esc(err)}</div>`;
+  });
+</script>
+</body>
+</html>
