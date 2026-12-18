@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 18:25 UTC",
+  "updated_at": "2026-12-18 18:34 UTC",
   "repo": "ugorjin/site-qa-dashboard",
   "sites": [
     {
@@ -35,8 +35,8 @@
     {
       "name": "Uduo",
       "form_asset": "aYAM4U5qUQifxSvqrxupEu",
-      "approved": 356,
-      "held": 4
+      "approved": 358,
+      "held": 0
     }
   ],
   "issues": [
@@ -2070,68 +2070,6 @@
       "cust_phone": "08036282900",
       "worker_name": "Yimase Terhemba",
       "summary": "House GPS is 101.0 m from pole PPL/LOB/154"
-    },
-    {
-      "id": "uduo-dup-58105625212",
-      "site": "Uduo",
-      "form_asset": "aYAM4U5qUQifxSvqrxupEu",
-      "category": "duplicate_meter",
-      "kobo_status": "held",
-      "meter_no": "58105625212",
-      "dcu": "5",
-      "pole_id": "PPL/UDU/039",
-      "summary": "Meter 58105625212 recorded 2 times under different names",
-      "records": [
-        {
-          "kobo_id": "930934659",
-          "dcu": "5",
-          "pole_id": "PPL/UDU/039",
-          "cust_name": "Eneji okpene",
-          "cust_phone": "07055231438",
-          "worker_name": "SHEDRACK BOYI DAUDA",
-          "submission_time": "2026-12-08 19:07"
-        },
-        {
-          "kobo_id": "933753468",
-          "dcu": "5",
-          "pole_id": "PPL/UDU/039",
-          "cust_name": "Pastor ogah Michael",
-          "cust_phone": "07040182026",
-          "worker_name": "SHEDRACK BOYI DAUDA",
-          "submission_time": "2026-12-12 11:42"
-        }
-      ]
-    },
-    {
-      "id": "uduo-dup-58105625253",
-      "site": "Uduo",
-      "form_asset": "aYAM4U5qUQifxSvqrxupEu",
-      "category": "duplicate_meter",
-      "kobo_status": "held",
-      "meter_no": "58105625253",
-      "dcu": "5",
-      "pole_id": "PPL/UDU/039",
-      "summary": "Meter 58105625253 recorded 2 times under different names",
-      "records": [
-        {
-          "kobo_id": "930934630",
-          "dcu": "5",
-          "pole_id": "PPL/UDU/039",
-          "cust_name": "Grace etianhe ane",
-          "cust_phone": "07048194357",
-          "worker_name": "SHEDRACK BOYI DAUDA",
-          "submission_time": "2026-12-08 19:07"
-        },
-        {
-          "kobo_id": "933753485",
-          "dcu": "5",
-          "pole_id": "PPL/UDU/039",
-          "cust_name": "Victry 90 secondary. School",
-          "cust_phone": "08053117390",
-          "worker_name": "SHEDRACK BOYI DAUDA",
-          "submission_time": "2026-12-12 11:42"
-        }
-      ]
     },
     {
       "id": "uduo-gps-936094573",
