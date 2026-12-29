@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 18:34 UTC",
+  "updated_at": "2026-12-29 08:35 UTC",
   "repo": "ugorjin/site-qa-dashboard",
   "sites": [
     {
@@ -37,6 +37,12 @@
       "form_asset": "aYAM4U5qUQifxSvqrxupEu",
       "approved": 358,
       "held": 0
+    },
+    {
+      "name": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "approved": 99,
+      "held": 9
     }
   ],
   "issues": [
@@ -2448,6 +2454,157 @@
       "cust_phone": "08136505928",
       "worker_name": "SHEDRACK BOYI DAUDA",
       "summary": "House GPS is 101.4 m from pole PPL/UDU/041"
+    },
+    {
+      "id": "kafinkoro-held-942809787",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105659633",
+      "kobo_id": "942809787",
+      "dcu": "1",
+      "pole_id": "PPL/KK/W/189",
+      "cust_name": "Haruna",
+      "cust_phone": "08139044636",
+      "worker_name": "Solomon Ibrahim",
+      "summary": "Breaker photo shows the same breaker board as meter 58105684847 (Usman). Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-942809901",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105684847",
+      "kobo_id": "942809901",
+      "dcu": "1",
+      "pole_id": "PPL/KK/W/189",
+      "cust_name": "Usman ",
+      "cust_phone": "08066146516",
+      "worker_name": "Solomon Ibrahim",
+      "summary": "Breaker photo shows the same breaker board as meter 58105659633 (Haruna). Wiring was also marked not OK. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-942913612",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105719502",
+      "kobo_id": "942913612",
+      "dcu": "1",
+      "pole_id": "PPL/KK/C/109",
+      "cust_name": "ALHAJI MUSA",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Same door and breaker board in the photos as meter 58105488793 (Alhaji Musa). Old meter 8EFC7 is also on 58105719379. Confirm the house and the old meter number"
+    },
+    {
+      "id": "kafinkoro-held-942913649",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105488793",
+      "kobo_id": "942913649",
+      "dcu": "1",
+      "pole_id": "PPL/KK/C/109",
+      "cust_name": "Alhaji Musa",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Same door and breaker board in the photos as meter 58105719502 (Alhaji Musa). One record says home, the other says shop. Confirm the house this meter feeds"
+    },
+    {
+      "id": "kafinkoro-held-942913626",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105659617",
+      "kobo_id": "942913626",
+      "dcu": "1",
+      "pole_id": "PPL/KK/C/109",
+      "cust_name": "Alhaji musa",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker board as meter 58105719437 (Bet shop). Confirm the house and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-942913630",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105719437",
+      "kobo_id": "942913630",
+      "dcu": "1",
+      "pole_id": "PPL/KK/C/109",
+      "cust_name": "Alhaji musa",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker board as meter 58105659617 (Alhaji musa). Confirm the shop and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-942913637",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105719379",
+      "kobo_id": "942913637",
+      "dcu": "1",
+      "pole_id": "PPL/KK/C/109",
+      "cust_name": "Rev Abraham Adeniyi",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Old meter typed as 8EFC7, but the board in the photo says 978DD, which is recorded on meter 58105659617. Confirm the old meter number"
+    },
+    {
+      "id": "kafinkoro-held-942914950",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105684805",
+      "kobo_id": "942914950",
+      "dcu": "1",
+      "pole_id": "PPL/KK/C/179",
+      "cust_name": "Musa Bahago",
+      "cust_phone": "08121858849",
+      "worker_name": "Onah James (jimmy)",
+      "summary": "Phone and old customer are Monday Jababi (meter 58105719312), but the customer name is Musa Bahago. Confirm the customer and their own phone number"
+    },
+    {
+      "id": "kafinkoro-dup-58105490377",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "duplicate_meter",
+      "kobo_status": "held",
+      "meter_no": "58105490377",
+      "dcu": "1",
+      "pole_id": "PPL/KK/W/208",
+      "summary": "Meter 58105490377 recorded 2 times. Record 1 is approved; record 2 looks like the wrong copy",
+      "records": [
+        {
+          "kobo_id": "942122443",
+          "dcu": "1",
+          "pole_id": "PPL/KK/W/208",
+          "cust_name": "Caleb Eric Doka",
+          "cust_phone": "09066452195",
+          "worker_name": "Onah James (jimmy)",
+          "submission_time": "2026-12-26 20:28"
+        },
+        {
+          "kobo_id": "942122450",
+          "dcu": "1",
+          "pole_id": "PPL/KK/W/208",
+          "cust_name": "Mohammed Ibrahim shashi",
+          "cust_phone": "07054497044",
+          "worker_name": "Onah James (jimmy)",
+          "submission_time": "2026-12-26 20:28"
+        }
+      ]
     }
   ]
 }
