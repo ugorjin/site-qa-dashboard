@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 08:27 UTC",
+  "updated_at": "2026-12-31 08:17 UTC",
   "repo": "ugorjin/site-qa-dashboard",
   "sites": [
     {
@@ -41,8 +41,8 @@
     {
       "name": "Kafin-Koro",
       "form_asset": "akNvxph4KkQ5V773q4DHvE",
-      "approved": 136,
-      "held": 27
+      "approved": 180,
+      "held": 39
     }
   ],
   "issues": [
@@ -2876,6 +2876,186 @@
           "submission_time": "2026-12-29 17:00"
         }
       ]
+    },
+    {
+      "id": "kafinkoro-held-943852155",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105502429",
+      "kobo_id": "943852155",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/268",
+      "cust_name": "J J Ezekiel ",
+      "cust_phone": "09136682482",
+      "worker_name": "Solomon Ibrahim",
+      "summary": "Breaker photo shows the same breaker board (MB5 97165) as meters 58105502445, 58105502338, 58105502486. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943966528",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105502445",
+      "kobo_id": "943966528",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/268",
+      "cust_name": "Nathaniel David",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker board (MB5 97165) as meters 58105502429, 58105502338, 58105502486. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943966543",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105502338",
+      "kobo_id": "943966543",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/267",
+      "cust_name": "Dr Kauna",
+      "cust_phone": "08023173346",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker board (MB5 97165) as meters 58105502429, 58105502445, 58105502486. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943966861",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105502486",
+      "kobo_id": "943966861",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/268",
+      "cust_name": "Nathaniel David",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker board (MB5 97165) as meters 58105502429, 58105502445, 58105502338. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943966570",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105555989",
+      "kobo_id": "943966570",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/270",
+      "cust_name": "Joel michael",
+      "cust_phone": "08063262576",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker as meters 58105556078, 58105556094. Confirm which house this meter feeds and retake the breaker photo. The phone belongs to Jeremiah Emmanuel (meter 58105502478): get this customer's own number"
+    },
+    {
+      "id": "kafinkoro-held-943966590",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105556078",
+      "kobo_id": "943966590",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/270",
+      "cust_name": "Joel michael",
+      "cust_phone": "08063262576",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker as meters 58105555989, 58105556094. Confirm which house this meter feeds and retake the breaker photo. The phone belongs to Jeremiah Emmanuel (meter 58105502478): get this customer's own number"
+    },
+    {
+      "id": "kafinkoro-held-943966604",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105556094",
+      "kobo_id": "943966604",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/270",
+      "cust_name": "Saleh mohammed",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo shows the same breaker as meters 58105555989, 58105556078. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943852142",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105502494",
+      "kobo_id": "943852142",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/264",
+      "cust_name": "Landlord ",
+      "cust_phone": "09113024292",
+      "worker_name": "Solomon Ibrahim",
+      "summary": "Breaker photo looks like the same breaker as meter 58105502346. Confirm which house this meter feeds and retake the breaker photo. Get the customer's real name"
+    },
+    {
+      "id": "kafinkoro-held-943852189",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105502346",
+      "kobo_id": "943852189",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/265",
+      "cust_name": "Danbala Mohammed ",
+      "cust_phone": "08064079301",
+      "worker_name": "Solomon Ibrahim",
+      "summary": "Breaker photo looks like the same breaker as meter 58105502494. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943966615",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105556052",
+      "kobo_id": "943966615",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/271",
+      "cust_name": "Danjuma ibrahim",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo looks like the same breaker as meter 58105556037. Confirm which house this meter feeds and retake the breaker photo. House GPS is 99 m from the pole but the cable is 24 m: retake the GPS"
+    },
+    {
+      "id": "kafinkoro-held-943966633",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105556037",
+      "kobo_id": "943966633",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/271",
+      "cust_name": "Danjuma Amir",
+      "cust_phone": "",
+      "worker_name": "Joshua Paul",
+      "summary": "Breaker photo looks like the same breaker as meter 58105556052. Confirm which house this meter feeds and retake the breaker photo"
+    },
+    {
+      "id": "kafinkoro-held-943852369",
+      "site": "Kafin-Koro",
+      "form_asset": "akNvxph4KkQ5V773q4DHvE",
+      "category": "incomplete",
+      "kobo_status": "held",
+      "meter_no": "58105475931",
+      "kobo_id": "943852369",
+      "dcu": "2",
+      "pole_id": "PPL/KK/W/295",
+      "cust_name": "Land Lord ",
+      "cust_phone": "08066146516",
+      "worker_name": "Solomon Ibrahim",
+      "summary": "No real name, and the phone is the installer's. Get the customer's full name and own number"
     }
   ]
 }
